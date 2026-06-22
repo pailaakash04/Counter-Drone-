@@ -1,0 +1,165 @@
+/**
+ * Global styles for the Counter Drone RF Detection System
+ * Military command center theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 255, 65, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00ff41;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00cc33;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background-color: #0a0e27;
+  color: #00ff41;
+  line-height: 1.6;
+}
+
+/* Military green text */
+.text-military {
+  color: #00ff41;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+/* Neon cyan accents */
+.text-accent {
+  color: #00ffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Warning red */
+.text-warning {
+  color: #ff1744;
+  text-shadow: 0 0 10px rgba(255, 23, 68, 0.3);
+}
+
+/* Glow effect */
+.glow {
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.glow-red {
+  box-shadow: 0 0 15px rgba(255, 23, 68, 0.4);
+  border: 1px solid rgba(255, 23, 68, 0.3);
+}
+
+/* Radar grid background */
+.radar-grid {
+  background: 
+    radial-gradient(circle, transparent 20%, rgba(0, 255, 65, 0.03) 100%),
+    linear-gradient(0deg, rgba(0, 255, 65, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px, 50px 50px, 50px 50px;
+}
+
+/* Terminal-like input */
+input, textarea, select {
+  background-color: rgba(0, 255, 65, 0.05);
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  color: #00ff41;
+  padding: 0.5rem;
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #00ff41;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+/* Button styles */
+button {
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  background-color: rgba(0, 255, 65, 0.1);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  color: #00ff41;
+  padding: 0.5rem 1rem;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: rgba(0, 255, 65, 0.2);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Scrollable areas */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animations */
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+  }
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+/* Radar sweep animation - rotating line */\n@keyframes radar-sweep-line {\n  0% {\n    transform: rotate(0deg);\n    opacity: 1;\n  }\n  100% {\n    transform: rotate(360deg);\n    opacity: 1;\n  }\n}\n\n/* Signal pulse animation - expanding circles */\n@keyframes signal-pulse {\n  0% {\n    r: 5px;\n    opacity: 1;\n    filter: blur(0px);\n  }\n  100% {\n    r: 60px;\n    opacity: 0;\n    filter: blur(1px);\n  }\n}\n\n/* Trajectory trail animation - fading line */\n@keyframes trajectory-trail {\n  0% {\n    stroke-dasharray: 0, 1000;\n    stroke-dashoffset: 0;\n    opacity: 1;\n  }\n  50% {\n    opacity: 1;\n  }\n  100% {\n    stroke-dasharray: 1000, 1000;\n    stroke-dashoffset: 0;\n    opacity: 0.2;\n  }\n}\n\n/* Confidence meter needle swing */\n@keyframes confidence-needle {\n  0% {\n    transform: rotate(-45deg);\n  }\n  100% {\n    transform: rotate(45deg);\n  }\n}\n\n/* Blinking connection indicator */\n@keyframes connection-blink {\n  0%, 100% {\n    opacity: 1;\n  }\n  50% {\n    opacity: 0.5;\n  }\n}\n\n/* Frequency spectrum animation */\n@keyframes spectrum-wave {\n  0%, 100% {\n    transform: scaleY(0.8);\n  }\n  50% {\n    transform: scaleY(1.2);\n  }\n}\n\n/* Target lock animation */\n@keyframes target-lock {\n  0% {\n    transform: scale(1);\n    opacity: 1;\n  }\n  50% {\n    transform: scale(0.95);\n    opacity: 0.8;\n  }\n  100% {\n    transform: scale(1);\n    opacity: 1;\n  }\n}\n\n.animate-glow-pulse {\n  animation: glow-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n}\n\n.animate-radar-sweep {\n  animation: radar-sweep-line 4s linear infinite;\n  transform-origin: center;\n}\n\n.animate-signal-pulse {\n  animation: signal-pulse 1.5s ease-out infinite;\n}\n\n.animate-trajectory-trail {\n  animation: trajectory-trail 3s ease-in-out infinite;\n}\n\n.animate-confidence-needle {\n  animation: confidence-needle 2s ease-in-out infinite;\n  transform-origin: bottom center;\n}\n\n.animate-connection-blink {\n  animation: connection-blink 1s ease-in-out infinite;\n}\n\n.animate-spectrum-wave {\n  animation: spectrum-wave 0.6s ease-in-out infinite;\n  transform-origin: center bottom;\n}\n\n.animate-target-lock {\n  animation: target-lock 0.8s ease-in-out infinite;\n}
